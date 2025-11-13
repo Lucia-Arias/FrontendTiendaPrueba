@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Tienda de Accesorios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-gray-800">Mi Tienda</h1>
+                <nav class="flex space-x-6">
+                    <a href="#inicio" class="text-gray-600 hover:text-gray-900">Inicio</a>
+                    <a href="#productos" class="text-gray-600 hover:text-gray-900">Productos</a>
+                    <a href="#carrito" class="text-gray-600 hover:text-gray-900 flex items-center">
+                        🛒 Carrito
+                        <span id="cart-count" class="ml-1 bg-blue-500 text-white rounded-full px-2 py-1 text-xs">0</span>
+                    </a>
+                    <a href="#admin" class="text-gray-600 hover:text-gray-900">Admin</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Sección Inicio -->
+        <section id="inicio" class="mb-12">
+            <div class="text-center">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Bienvenido a Nuestra Tienda</h2>
+                <p class="text-xl text-gray-600 mb-8">Los mejores accesorios con la mejor calidad</p>
+                <a href="#productos" class="bg-blue-500 text-white px-8 py-3 rounded-lg hover:bg-blue-600 transition-colors">
+                    Ver Productos
+                </a>
+            </div>
+        </section>
+
+        <!-- Sección Productos -->
+        <section id="productos" class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Nuestros Productos</h2>
+            
+            <!-- Filtros -->
+            <div class="flex flex-wrap gap-4 mb-6 justify-center">
+                <select id="categoria-filter" class="border rounded-lg px-4 py-2">
+                    <option value="">Todas las categorías</option>
+                </select>
+                <input type="text" id="search-filter" placeholder="Buscar productos..." class="border rounded-lg px-4 py-2">
+            </div>
+            
+            <!-- Grid de Productos -->
+            <div id="productos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Los productos se cargan aquí dinámicamente -->
+            </div>
+
+            <!-- Paginación -->
+            <div id="pagination" class="flex justify-center mt-8 space-x-2">
+                <!-- La paginación se genera aquí -->
+            </div>
+        </section>
+
+        <!-- Modal de Detalles de Producto -->
+        <div id="product-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+            <div class="flex items-center justify-center min-h-screen p-4">
+                <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 id="modal-title" class="text-2xl font-bold"></h3>
+                            <button onclick="closeProductModal()" class="text-gray-500 hover:text-gray-700">✕</button>
+                        </div>
+                        <div id="modal-content">
+                            <!-- Contenido del modal se carga aquí -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Carrito -->
+        <section id="carrito" class="mb-12 hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">Tu Carrito</h2>
+            <div id="cart-items" class="bg-white rounded-lg shadow-sm p-6">
+                <!-- Los items del carrito se cargan aquí -->
+            </div>
+            <div id="cart-empty" class="text-center py-12">
+                <p class="text-gray-500 text-lg">Tu carrito está vacío</p>
+                <a href="#productos" class="text-blue-500 hover:text-blue-600 mt-4 inline-block">Ver productos</a>
+            </div>
+            <div id="cart-summary" class="mt-6 bg-white rounded-lg shadow-sm p-6 hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-xl font-semibold">Total:</span>
+                    <span id="cart-total" class="text-2xl font-bold text-green-600">$0</span>
+                </div>
+                <button onclick="showCheckout()" class="w-full bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition-colors">
+                    Proceder al Checkout
+                </button>
+            </div>
+        </section>
+
+        <!-- Sección Checkout -->
+        <section id="checkout" class="mb-12 hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">Checkout</h2>
+            <form id="checkout-form" class="bg-white rounded-lg shadow-sm p-6 max-w-2xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Nombre completo *</label>
+                        <input type="text" name="cliente_nombre" required class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Teléfono *</label>
+                        <input type="tel" name="cliente_telefono" required class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" name="cliente_email" class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Método de entrega *</label>
+                        <select name="metodo_entrega" required class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Seleccionar...</option>
+                            <option value="Retiro en local">Retiro en local</option>
+                            <option value="Envío a domicilio">Envío a domicilio</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Notas adicionales</label>
+                    <textarea name="notas" rows="3" class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                
+                <div id="checkout-summary" class="bg-gray-50 rounded-lg p-4 mb-6">
+                    <!-- Resumen del pedido -->
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button type="button" onclick="showCart()" class="flex-1 bg-gray-500 text-white py-3 rounded-lg hover:bg-gray-600 transition-colors">
+                        Volver al Carrito
+                    </button>
+                    <button type="submit" class="flex-1 bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition-colors">
+                        Confirmar Pedido
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Sección Admin -->
+        <section id="admin" class="mb-12 hidden">
+            <div id="admin-login" class="max-w-md mx-auto bg-white rounded-lg shadow-sm p-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Acceso Administrativo</h2>
+                <input type="password" id="admin-token" placeholder="Token de administrador" class="w-full border rounded-lg px-4 py-2 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button onclick="adminLogin()" class="w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600 transition-colors">
+                    Iniciar Sesión
+                </button>
+            </div>
+            
+            <div id="admin-panel" class="hidden">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8">Panel de Administración</h2>
+                
+                <!-- Navegación Admin -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button onclick="showAdminSection('dashboard')" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">Dashboard</button>
+                    <button onclick="showAdminSection('productos')" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600">Productos</button>
+                    <button onclick="showAdminSection('pedidos')" class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600">Pedidos</button>
+                    <button onclick="showAdminSection('stock')" class="bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600">Stock</button>
+                </div>
+                
+                <!-- Secciones Admin -->
+                <div id="admin-dashboard" class="admin-section">
+                    <!-- Dashboard se carga aquí -->
+                </div>
+                
+                <div id="admin-productos" class="admin-section hidden">
+                    <!-- Gestión de productos -->
+                </div>
+                
+                <div id="admin-pedidos" class="admin-section hidden">
+                    <!-- Gestión de pedidos -->
+                </div>
+                
+                <div id="admin-stock" class="admin-section hidden">
+                    <!-- Gestión de stock -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2024 Mi Tienda de Accesorios. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
